@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Meridian</title>
+  <meta name="description" content="Learn about Christopher Sparta — web developer, data analyst and bioinformatician based in Malawi.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .about-main-grid { display:grid; grid-template-columns:5fr 7fr; gap:5rem; align-items:start; margin-bottom:5rem; }
+    .about-photo { position:relative; }
+    .about-photo img { border-radius:var(--radius-xl); width:100%; aspect-ratio:4/5; object-fit:cover; box-shadow:var(--shadow-lg); }
+    .about-photo-badge { position:absolute; bottom:-1rem; right:-1rem; background:var(--primary); color:#fff; padding:.75rem 1.2rem; border-radius:var(--radius-sm); font-size:.85rem; font-weight:600; display:flex; align-items:center; gap:.5rem; box-shadow:var(--shadow-glow); }
+    .about-photo-badge2 { position:absolute; top:-1rem; left:-1rem; background:var(--dark); color:#fff; padding:.6rem 1rem; border-radius:var(--radius-sm); font-size:.82rem; font-weight:500; display:flex; align-items:center; gap:.5rem; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2rem; }
+    .skill-tag { background:var(--offwhite); border:1px solid var(--border); padding:.4rem 1rem; border-radius:50px; font-size:.85rem; color:var(--dark); font-weight:500; transition:var(--transition); cursor:default; }
+    .skill-tag:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .timeline { display:flex; flex-direction:column; gap:0; position:relative; }
+    .timeline::before { content:''; position:absolute; left:20px; top:0; bottom:0; width:2px; background:var(--border); }
+    .t-entry { display:flex; gap:2rem; padding-bottom:2.5rem; position:relative; }
+    .t-dot { width:42px; height:42px; background:var(--primary); border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:.9rem; z-index:1; box-shadow:0 0 0 4px rgba(249,115,22,.2); margin-top:.2rem; }
+    .t-body { padding-bottom:.5rem; }
+    .t-year { font-size:.78rem; font-weight:600; color:var(--primary); text-transform:uppercase; letter-spacing:1.5px; }
+    .t-body h4 { font-size:1rem; font-weight:600; margin:.25rem 0 .3rem; }
+    .t-body p  { font-size:.88rem; color:var(--muted); line-height:1.65; }
+    @media(max-width:1024px){ .about-main-grid{ grid-template-columns:1fr; gap:3rem; } .about-photo{ max-width:400px; } }
+  </style>
+</head>
+<body>
+<div id="progressBar"></div><div id="toast"></div>
+<header id="header"><div class="container nav-wrap"><a class="brand" href="index.html"><div class="logo-mark">M</div><div class="brand-text"><span class="brand-name">Meridian</span><span class="brand-sub">Web · Data · Bioinformatics</span></div></a><nav><button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html" class="active">About</a></li><li class="nav-dropdown"><a href="services.html">Services</a><ul class="dropdown-menu"><li><a href="web-development.html"><i class="fas fa-code"></i> Web Development</a></li><li><a href="data-analysis.html"><i class="fas fa-chart-line"></i> Data Analysis</a></li><li><a href="bioinformatics.html"><i class="fas fa-dna"></i> Bioinformatics</a></li><li><a href="kobotoolbox.html"><i class="fas fa-clipboard-list"></i> KoboToolbox</a></li><li><a href="graphic-design.html"><i class="fas fa-paint-brush"></i> Graphic Design</a></li></ul></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="testimonials.html">Reviews</a></li><li><a href="contact.html" class="nav-cta">Hire Me</a></li></ul></nav></div></header>
+
+<div class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:.65rem"></i><span>About</span></div>
+    <h1>About <em>Christopher Sparta</em></h1>
+    <p>Web developer, data analyst and bioinformatician based in Lilongwe, Malawi — working with clients worldwide since 2019.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="about-main-grid">
+        <div class="about-photo reveal from-left">
+          <img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=600&q=80&auto=format&fit=crop" alt="Christopher Sparta">
+          <div class="about-photo-badge"><i class="fas fa-map-marker-alt"></i> Malawi · Worldwide</div>
+          <div class="about-photo-badge2"><i class="fas fa-circle" style="color:var(--success);font-size:.6rem"></i> Available for Projects</div>
+        </div>
+        <div class="reveal from-right">
+          <span class="section-label">The Story</span>
+          <h2 class="section-title">Hi, I'm <span class="accent">Christopher</span></h2>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:1.25rem;">I'm a Malawi-based full-stack web developer and data specialist with over 5 years of experience delivering high-quality digital solutions to clients across Africa and beyond.</p>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:1.25rem;">My journey began with a fascination for how data can tell compelling stories and how design can make information accessible. That curiosity grew into expertise spanning web development, bioinformatics, statistical modelling and visual design.</p>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:1.75rem;">I've had the privilege of working with NGOs, research institutions, government agencies and startups — helping them harness technology to achieve measurable outcomes.</p>
+          <div style="display:flex;gap:2.5rem;margin-bottom:2rem;flex-wrap:wrap;">
+            <div><div style="font-size:1.8rem;font-weight:800;color:var(--primary);">50+</div><div style="font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Projects</div></div>
+            <div><div style="font-size:1.8rem;font-weight:800;color:var(--primary);">30+</div><div style="font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Clients</div></div>
+            <div><div style="font-size:1.8rem;font-weight:800;color:var(--primary);">5+</div><div style="font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Years Exp.</div></div>
+          </div>
+          <a href="contact.html" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5 & CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">React</span><span class="skill-tag">Python</span><span class="skill-tag">R Programming</span><span class="skill-tag">Bioinformatics</span><span class="skill-tag">KoboToolbox</span><span class="skill-tag">Data Viz</span><span class="skill-tag">Time Series</span><span class="skill-tag">SQL</span><span class="skill-tag">Tableau</span><span class="skill-tag">Graphic Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills bars -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:5rem;" class="reveal">
+        <div>
+          <h3 style="margin-bottom:2rem;font-size:1.3rem;">Technical Skills</h3>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>HTML/CSS/JavaScript</span><span>95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>Python (Data Science)</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>R Programming</span><span>88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>Bioinformatics</span><span>82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>React / Next.js</span><span>78%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:2rem;font-size:1.3rem;">Professional Skills</h3>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>KoboToolbox / XLSForm</span><span>95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>Data Visualisation</span><span>92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>Graphic Design</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>SQL / Databases</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span>Project Management</span><span>88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div style="max-width:700px;" class="reveal">
+        <h2 class="section-title" style="margin-bottom:3rem;">Experience & <span class="accent">Journey</span></h2>
+        <div class="timeline">
+          <div class="t-entry"><div class="t-dot"><i class="fas fa-briefcase"></i></div><div class="t-body"><div class="t-year">2024 – Present</div><h4>Senior Freelance Developer & Data Consultant</h4><p>Independent consulting for NGOs, research institutions and startups across Africa and internationally. Specialising in web platforms, data dashboards and bioinformatics pipelines.</p></div></div>
+          <div class="t-entry"><div class="t-dot"><i class="fas fa-code"></i></div><div class="t-body"><div class="t-year">2022 – 2024</div><h4>Full-Stack Developer & Data Analyst</h4><p>Developed web applications and analysed research data for public health organisations in Malawi. Led KoboToolbox data collection for national surveys.</p></div></div>
+          <div class="t-entry"><div class="t-dot"><i class="fas fa-dna"></i></div><div class="t-body"><div class="t-year">2020 – 2022</div><h4>Bioinformatics Research Associate</h4><p>Worked on genomic data pipelines and sequence analysis for infectious disease research. Published findings supporting malaria surveillance programmes.</p></div></div>
+          <div class="t-entry"><div class="t-dot"><i class="fas fa-graduation-cap"></i></div><div class="t-body"><div class="t-year">2015 – 2019</div><h4>BSc Biological Sciences — University of Malawi</h4><p>Graduated with First Class Honours. Dissertation on computational approaches to pathogen genomics. Developed interest in the intersection of biology and data science.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-banner-content">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? I'd love to help you bring it to life.</p>
+        <div class="cta-banner-btns"><a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start a Project</a><a href="portfolio.html" class="btn btn-outline-light">View My Work</a></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand-col"><div class="footer-logo-mark">M</div><h3>Meridian</h3><p>Web & Data Specialist</p><p class="footer-tagline">Building digital products that combine technical excellence with purposeful design — from Malawi to the world.</p></div><div class="footer-col"><div class="footer-col-title">Quick Links</div><ul><li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i>About Me</a></li><li><a href="services.html"><i class="fas fa-chevron-right"></i>Services</a></li><li><a href="portfolio.html"><i class="fas fa-chevron-right"></i>Portfolio</a></li><li><a href="blog.html"><i class="fas fa-chevron-right"></i>Blog</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li></ul></div><div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="web-development.html"><i class="fas fa-chevron-right"></i>Web Development</a></li><li><a href="data-analysis.html"><i class="fas fa-chevron-right"></i>Data Analysis</a></li><li><a href="bioinformatics.html"><i class="fas fa-chevron-right"></i>Bioinformatics</a></li><li><a href="kobotoolbox.html"><i class="fas fa-chevron-right"></i>KoboToolbox</a></li><li><a href="graphic-design.html"><i class="fas fa-chevron-right"></i>Graphic Design</a></li></ul></div><div class="footer-col"><div class="footer-col-title">Contact</div><ul class="footer-contact-list"><li><i class="fas fa-envelope"></i><a href="mailto:christopher@meridian.mw">christopher@meridian.mw</a></li><li><i class="fas fa-phone"></i><a href="https://wa.me/265888199235">+265 888 199 235</a></li><li><i class="fas fa-map-marker-alt"></i>Lilongwe, Malawi</li><li><i class="fas fa-clock"></i>Mon–Fri 9AM–6PM CAT</li></ul></div></div><div class="footer-bottom"><div>&copy; <span id="year"></span> Meridian. All rights reserved.</div><div>Built with <span class="footer-heart">♥</span> in Malawi</div><div class="footer-social-row"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="Upwork"><i class="fas fa-briefcase"></i></a></div></div></div></footer>
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="main.js"></script>
+</body>
+</html>

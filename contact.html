@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Meridian</title>
+  <meta name="description" content="Get in touch with Christopher to start your web, data or design project.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="progressBar"></div><div id="toast"></div>
+<header id="header"><div class="container nav-wrap"><a class="brand" href="index.html"><div class="logo-mark">M</div><div class="brand-text"><span class="brand-name">Meridian</span><span class="brand-sub">Web · Data · Bioinformatics</span></div></a><nav><button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="nav-dropdown"><a href="services.html">Services</a><ul class="dropdown-menu"><li><a href="web-development.html"><i class="fas fa-code"></i> Web Development</a></li><li><a href="data-analysis.html"><i class="fas fa-chart-line"></i> Data Analysis</a></li><li><a href="bioinformatics.html"><i class="fas fa-dna"></i> Bioinformatics</a></li><li><a href="kobotoolbox.html"><i class="fas fa-clipboard-list"></i> KoboToolbox</a></li><li><a href="graphic-design.html"><i class="fas fa-paint-brush"></i> Graphic Design</a></li></ul></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="testimonials.html">Reviews</a></li><li><a href="contact.html" class="nav-ctaactive">Hire Me</a></li></ul></nav></div></header>
+<div class="page-hero"><div class="container page-hero-content"><div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:.65rem"></i><span>Contact</span></div><h1>Get In <em>Touch</em></h1><p>Have a project in mind? Let's discuss your requirements.</p></div></div>
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <h3 style="font-size:1.5rem;margin-bottom:2rem;">Contact Information</h3>
+          <div class="c-info-item"><div class="c-info-icon"><i class="fas fa-envelope"></i></div><div class="c-info-text"><strong>Email</strong><p><a href="mailto:christopher@meridian.mw">christopher@meridian.mw</a></p></div></div>
+          <div class="c-info-item"><div class="c-info-icon"><i class="fab fa-whatsapp"></i></div><div class="c-info-text"><strong>WhatsApp</strong><p><a href="https://wa.me/265888199235">+265 888 199 235</a></p></div></div>
+          <div class="c-info-item"><div class="c-info-icon"><i class="fas fa-map-marker-alt"></i></div><div class="c-info-text"><strong>Location</strong><p>Lilongwe, Malawi &bull; Available Worldwide</p></div></div>
+          <div class="c-info-item"><div class="c-info-icon"><i class="fas fa-clock"></i></div><div class="c-info-text"><strong>Working Hours</strong><p>Monday – Friday: 9AM – 6PM CAT<br>Response within 24 hours</p></div></div>
+          <h4 style="margin:2rem 0 1rem;font-size:1rem;">Connect Online</h4>
+          <div class="social-grid">
+            <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#" class="social-btn github"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" class="social-btn upwork"><i class="fas fa-briefcase"></i> Upwork</a>
+            <a href="#" class="social-btn twitter"><i class="fab fa-x-twitter"></i> Twitter/X</a>
+          </div>
+        </div>
+        <div class="contact-card reveal delay-1">
+          <form id="contactForm" novalidate>
+            <h3 style="font-size:1.3rem;margin-bottom:1.75rem;">Send a Message</h3>
+            <div class="form-row-2">
+              <div class="form-group"><label for="name">Full Name *</label><input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name"></div>
+              <div class="form-group"><label for="email">Email Address *</label><input id="email" name="email" type="email" placeholder="your@email.com" required autocomplete="email"></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="subject">Service Required</label><select id="subject" name="subject"><option value="">Select a service</option><option value="web">Website Development</option><option value="data">Data Analysis</option><option value="bio">Bioinformatics</option><option value="kobo">KoboToolbox</option><option value="design">Graphic Design</option><option value="other">Other / Custom</option></select></div>
+              <div class="form-group"><label for="budget">Budget (USD)</label><select id="budget" name="budget"><option value="">Select range</option><option value="300-1000">$300 – $1,000</option><option value="1000-5000">$1,000 – $5,000</option><option value="5000+">$5,000+</option><option value="custom">Custom Quote</option></select></div>
+            </div>
+            <div class="form-group"><label for="message">Project Details *</label><textarea id="message" name="message" rows="6" placeholder="Describe your project, timeline and any specific requirements..." required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:1rem;"><i class="fas fa-shield-alt" style="color:var(--success)"></i> I typically respond within 24 hours.</p>
+          </form>
+          <div id="formSuccess" class="form-success-msg" hidden>
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. I'll reply within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand-col"><div class="footer-logo-mark">M</div><h3>Meridian</h3><p>Web &amp; Data Specialist</p><p class="footer-tagline">Building digital products that combine technical excellence with purposeful design — from Malawi to the world.</p></div><div class="footer-col"><div class="footer-col-title">Quick Links</div><ul><li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i>About Me</a></li><li><a href="services.html"><i class="fas fa-chevron-right"></i>Services</a></li><li><a href="portfolio.html"><i class="fas fa-chevron-right"></i>Portfolio</a></li><li><a href="blog.html"><i class="fas fa-chevron-right"></i>Blog</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li></ul></div><div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="web-development.html"><i class="fas fa-chevron-right"></i>Web Development</a></li><li><a href="data-analysis.html"><i class="fas fa-chevron-right"></i>Data Analysis</a></li><li><a href="bioinformatics.html"><i class="fas fa-chevron-right"></i>Bioinformatics</a></li><li><a href="kobotoolbox.html"><i class="fas fa-chevron-right"></i>KoboToolbox</a></li><li><a href="graphic-design.html"><i class="fas fa-chevron-right"></i>Graphic Design</a></li></ul></div><div class="footer-col"><div class="footer-col-title">Contact</div><ul class="footer-contact-list"><li><i class="fas fa-envelope"></i><a href="mailto:christopher@meridian.mw">christopher@meridian.mw</a></li><li><i class="fas fa-phone"></i><a href="https://wa.me/265888199235">+265 888 199 235</a></li><li><i class="fas fa-map-marker-alt"></i>Lilongwe, Malawi</li><li><i class="fas fa-clock"></i>Mon–Fri 9AM–6PM CAT</li></ul></div></div><div class="footer-bottom"><div>&copy; <span id="year"></span> Meridian. All rights reserved.</div><div>Built with <span class="footer-heart">&#9829;</span> in Malawi</div><div class="footer-social-row"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="Upwork"><i class="fas fa-briefcase"></i></a></div></div></div></footer><button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button><script src="main.js"></script>
+</body>
+</html>

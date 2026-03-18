@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian — Web Dev, Data & Bioinformatics Specialist</title>
+  <meta name="description" content="Meridian by Christopher — professional web development, data analysis, bioinformatics, KoboToolbox and graphic design. Based in Malawi, working worldwide.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Home-specific ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      padding: calc(var(--nav-h) + 3rem) 0 5rem;
+      overflow: hidden; color: #fff;
+    }
+    #heroCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+      z-index: -1;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(130deg, rgba(7,13,26,0.95) 0%, rgba(13,21,38,0.85) 55%, rgba(249,115,22,0.08) 100%);
+      z-index: -1;
+    }
+    .hero-inner   { position: relative; z-index: 1; max-width: 820px; }
+    .hero-badge   {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.4);
+      color: #fdba74; padding: 0.4rem 1rem; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 500; margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+    .hero-badge span { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; display: inline-block; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.7); } 70% { box-shadow: 0 0 0 8px rgba(249,115,22,0); } }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 5rem);
+      font-weight: 800; line-height: 1.08;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-typing { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; min-height: 2.2rem; }
+    .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.72); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+    .hero-cta  { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+    .hero-skills {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1rem; max-width: 640px; margin-bottom: 3rem;
+    }
+    .hskill {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      transition: var(--transition);
+    }
+    .hskill:hover { background: rgba(255,255,255,0.13); border-color: var(--primary); transform: translateY(-3px); }
+    .hskill img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .hskill strong { display: block; font-size: 0.92rem; font-weight: 600; color: #fff; }
+    .hskill em     { font-style: normal; font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { border-radius: var(--radius-xl); width: 100%; aspect-ratio: 4/5; object-fit: cover; box-shadow: var(--shadow-lg); }
+    .about-badge {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--primary); color: #fff;
+      padding: 0.75rem 1.2rem; border-radius: var(--radius-sm);
+      font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+    .about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; align-items: center; }
+    @media(max-width:1024px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } .about-img-wrap { max-width: 400px; } }
+    @media(max-width:768px)  { .hero-skills { grid-template-columns: 1fr; } .hero-cta { flex-direction: column; } .hero-cta .btn { width: 100%; justify-content: center; } }
+  </style>
+</head>
+<body>
+
+<!-- Reading Progress -->
+<div id="progressBar"></div>
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Header -->
+<header id="header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="logo-mark">M</div>
+      <div class="brand-text">
+        <span class="brand-name">Meridian</span>
+        <span class="brand-sub">Web · Data · Bioinformatics</span>
+      </div>
+    </a>
+    <nav>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="web-development.html"><i class="fas fa-code"></i> Web Development</a></li>
+            <li><a href="data-analysis.html"><i class="fas fa-chart-line"></i> Data Analysis</a></li>
+            <li><a href="bioinformatics.html"><i class="fas fa-dna"></i> Bioinformatics</a></li>
+            <li><a href="kobotoolbox.html"><i class="fas fa-clipboard-list"></i> KoboToolbox</a></li>
+            <li><a href="graphic-design.html"><i class="fas fa-paint-brush"></i> Graphic Design</a></li>
+          </ul>
+        </li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="testimonials.html">Reviews</a></li>
+        <li><a href="contact.html" class="nav-cta">Hire Me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="container">
+    <div class="hero-inner reveal">
+      <div class="hero-badge"><span></span> Open for new projects — 2026</div>
+      <h1>I'm Christopher<br><span>Sparta.</span></h1>
+      <div class="hero-typing">
+        I am a <span id="typingText"
+          data-phrases='["Web Developer","Data Analyst","Bioinformatician","Graphic Designer","KoboToolbox Expert"]'
+        ></span>
+      </div>
+      <p class="hero-desc">Building pixel-perfect websites and turning complex data into clear insights — from Malawi to the world.</p>
+      <div class="hero-cta">
+        <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start a Project</a>
+        <a href="portfolio.html" class="btn btn-outline-light"><i class="fas fa-eye"></i> View My Work</a>
+        <a href="about.html" class="btn btn-ghost-light"><i class="fas fa-user"></i> About Me</a>
+      </div>
+      <div class="hero-skills">
+        <div class="hskill reveal delay-1">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=120&q=80&auto=format&fit=crop" alt="Web Dev">
+          <div><strong>Web Development</strong><em>HTML · CSS · JS · React</em></div>
+        </div>
+        <div class="hskill reveal delay-2">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=120&q=80&auto=format&fit=crop" alt="Data Analysis">
+          <div><strong>Data Analysis</strong><em>R · Python · Stata · SQL</em></div>
+        </div>
+        <div class="hskill reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=120&q=80&auto=format&fit=crop" alt="Bioinformatics">
+          <div><strong>Bioinformatics</strong><em>Genome · NGS · Pipelines</em></div>
+        </div>
+        <div class="hskill reveal delay-4">
+          <img src="https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=120&q=80&auto=format&fit=crop" alt="Graphic Design">
+          <div><strong>Graphic Design</strong><em>Logos · UI/UX · Branding</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<main>
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="5">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="30">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label">Happy Clients</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Overview -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">What I Offer</span>
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Professional <span class="accent">Services</span></h2>
+          <p class="section-sub">End-to-end digital solutions for individuals, NGOs, research institutions and businesses.</p>
+        </div>
+        <a href="services.html" class="btn btn-outline">View All Services <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="services-grid-6">
+        <div class="svc-card reveal"><div class="svc-icon"><i class="fas fa-code"></i></div><h3>Web Development</h3><p>Modern, responsive websites and web apps built with cutting-edge HTML/CSS/JS and React.</p><ul><li><i class="fas fa-check-circle"></i>Mobile-First Design</li><li><i class="fas fa-check-circle"></i>SEO Optimised</li><li><i class="fas fa-check-circle"></i>Fast Loading</li></ul><a href="web-development.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+        <div class="svc-card reveal delay-1"><div class="svc-icon"><i class="fas fa-chart-line"></i></div><h3>Data Analysis</h3><p>From raw CSV to executive-level insight — cleaning, modelling and interactive dashboards.</p><ul><li><i class="fas fa-check-circle"></i>Statistical Modelling</li><li><i class="fas fa-check-circle"></i>Dashboards</li><li><i class="fas fa-check-circle"></i>Predictive Analytics</li></ul><a href="data-analysis.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+        <div class="svc-card reveal delay-2"><div class="svc-icon"><i class="fas fa-dna"></i></div><h3>Bioinformatics</h3><p>Genome assembly, NGS data processing and automated bioinformatics pipeline development.</p><ul><li><i class="fas fa-check-circle"></i>Genome Assembly</li><li><i class="fas fa-check-circle"></i>Sequence Analysis</li><li><i class="fas fa-check-circle"></i>Pipeline Automation</li></ul><a href="bioinformatics.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+        <div class="svc-card reveal delay-3"><div class="svc-icon"><i class="fas fa-clipboard-list"></i></div><h3>KoboToolbox</h3><p>Expert XLSForm design, survey logic, data collection setup and post-survey reporting.</p><ul><li><i class="fas fa-check-circle"></i>XLSForm Design</li><li><i class="fas fa-check-circle"></i>Data Collection Setup</li><li><i class="fas fa-check-circle"></i>Analysis & Reports</li></ul><a href="kobotoolbox.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+        <div class="svc-card reveal delay-4"><div class="svc-icon"><i class="fas fa-paint-brush"></i></div><h3>Graphic Design</h3><p>Distinctive brand identities, social graphics, infographics and presentation design.</p><ul><li><i class="fas fa-check-circle"></i>Logo & Branding</li><li><i class="fas fa-check-circle"></i>Marketing Materials</li><li><i class="fas fa-check-circle"></i>Infographics</li></ul><a href="graphic-design.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+        <div class="svc-card reveal delay-5"><div class="svc-icon"><i class="fas fa-chart-area"></i></div><h3>Time Series Analysis</h3><p>ARIMA, SARIMA and advanced forecasting models for trend detection and prediction.</p><ul><li><i class="fas fa-check-circle"></i>Trend Detection</li><li><i class="fas fa-check-circle"></i>Seasonality Modelling</li><li><i class="fas fa-check-circle"></i>Forecasting Reports</li></ul><a href="data-analysis.html" class="svc-link">Learn more <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Snippet -->
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal from-left">
+          <img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?w=600&q=80&auto=format&fit=crop" alt="Christopher at work">
+          <div class="about-badge"><i class="fas fa-map-marker-alt"></i> Malawi · Worldwide</div>
+        </div>
+        <div class="reveal from-right">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Hi, I'm <span class="accent">Christopher</span></h2>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:1.25rem;">I'm a Malawi-based web developer and data specialist passionate about turning raw data and blank canvases into polished digital products. I work with NGOs, research institutions, startups and individuals worldwide.</p>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:2rem;">Whether building a responsive web app, writing a bioinformatics pipeline, or designing a KoboToolbox survey for field researchers — I bring the same commitment to quality across every project.</p>
+          <a href="about.html" class="btn btn-primary">More About Me <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Portfolio -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">Recent Work</span>
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+          <p class="section-sub">A selection of work across web, data, bioinformatics and design.</p>
+        </div>
+        <a href="portfolio.html" class="btn btn-outline">Full Portfolio <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="portfolio-grid">
+        <article class="project-card reveal" data-category="web">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop" alt="E-commerce Website" loading="lazy" data-lightbox="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=90" data-caption="E-commerce Website">
+            <div class="project-overlay"><a href="#" class="overlay-link"><i class="fas fa-external-link-alt"></i> View</a></div>
+          </div>
+          <div class="project-meta">
+            <div class="project-tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
+            <h3>E-commerce Website</h3>
+            <p>Complete online store with shopping cart and Stripe payment integration.</p>
+            <div class="project-links"><a href="#"><i class="fas fa-eye"></i> Demo</a><a href="#"><i class="fab fa-github"></i> Code</a></div>
+          </div>
+        </article>
+        <article class="project-card reveal delay-1" data-category="data">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&auto=format&fit=crop" alt="Sales Dashboard" loading="lazy" data-lightbox="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=90" data-caption="Sales Analytics Dashboard">
+            <div class="project-overlay"><a href="#" class="overlay-link"><i class="fas fa-external-link-alt"></i> View</a></div>
+          </div>
+          <div class="project-meta">
+            <div class="project-tags"><span class="tag">Tableau</span><span class="tag">SQL</span><span class="tag">Dashboard</span></div>
+            <h3>Sales Analytics Dashboard</h3>
+            <p>Interactive Tableau dashboard for real-time sales performance tracking.</p>
+            <div class="project-links"><a href="#"><i class="fas fa-chart-bar"></i> Dashboard</a><a href="#"><i class="fas fa-database"></i> Dataset</a></div>
+          </div>
+        </article>
+        <article class="project-card reveal delay-2" data-category="bio">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=700&q=80&auto=format&fit=crop" alt="Genome Pipeline" loading="lazy" data-lightbox="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=1200&q=90" data-caption="Genome Analysis Pipeline">
+            <div class="project-overlay"><a href="#" class="overlay-link"><i class="fas fa-external-link-alt"></i> View</a></div>
+          </div>
+          <div class="project-meta">
+            <div class="project-tags"><span class="tag">Bioinformatics</span><span class="tag">Python</span><span class="tag">NGS</span></div>
+            <h3>Genome Analysis Pipeline</h3>
+            <p>Automated end-to-end NGS data processing pipeline.</p>
+            <div class="project-links"><a href="#"><i class="fas fa-file-alt"></i> Report</a><a href="#"><i class="fab fa-github"></i> Pipeline</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Snippet -->
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <span class="section-label">Client Reviews</span>
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">What <span class="accent">Clients Say</span></h2>
+        </div>
+        <a href="testimonials.html" class="btn btn-outline">All Reviews <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="testimonials-grid">
+        <div class="t-card reveal"><div class="t-stars">★★★★★</div><p>"Christopher delivered our research dashboard ahead of schedule. His Python skills and attention to detail are outstanding."</p><div class="t-author"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop&face" alt="Sarah M."><div><strong>Sarah M.</strong><span>Research Coordinator, WHO Africa</span></div></div></div>
+        <div class="t-card reveal delay-1"><div class="t-stars">★★★★★</div><p>"The KoboToolbox forms Christopher built for our field surveys worked flawlessly — complex skip logic and offline capability in remote areas."</p><div class="t-author"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop&face" alt="James K."><div><strong>James K.</strong><span>M&E Officer, USAID Programme</span></div></div></div>
+        <div class="t-card reveal delay-2"><div class="t-stars">★★★★★</div><p>"Hired for a website redesign — the result was beyond what I imagined. Modern, fast, mobile-responsive, delivered ahead of schedule."</p><div class="t-author"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=80&q=80&auto=format&fit=crop&face" alt="Amara N."><div><strong>Amara N.</strong><span>Founder, Afri-Tech Startup</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-banner-content">
+        <h2>Ready to Build Something Amazing?</h2>
+        <p>Whether you need a website, data pipeline or brand identity — let's make it happen.</p>
+        <div class="cta-banner-btns">
+          <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start a Project</a>
+          <a href="services.html" class="btn btn-outline-light">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="container">
+    <div class="newsletter-band reveal">
+      <div class="newsletter-inner">
+        <div><h3>Stay in the Loop</h3><p>Tips, tutorials and project updates — no spam, ever.</p></div>
+        <form class="newsletter-form" aria-label="Newsletter signup">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit" class="btn btn-secondary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-logo-mark">M</div>
+        <h3>Meridian</h3>
+        <p>Web & Data Specialist</p>
+        <p class="footer-tagline">Building digital products that combine technical excellence with purposeful design — from Malawi to the world.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul><li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i>About Me</a></li><li><a href="services.html"><i class="fas fa-chevron-right"></i>Services</a></li><li><a href="portfolio.html"><i class="fas fa-chevron-right"></i>Portfolio</a></li><li><a href="blog.html"><i class="fas fa-chevron-right"></i>Blog</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul><li><a href="web-development.html"><i class="fas fa-chevron-right"></i>Web Development</a></li><li><a href="data-analysis.html"><i class="fas fa-chevron-right"></i>Data Analysis</a></li><li><a href="bioinformatics.html"><i class="fas fa-chevron-right"></i>Bioinformatics</a></li><li><a href="kobotoolbox.html"><i class="fas fa-chevron-right"></i>KoboToolbox</a></li><li><a href="graphic-design.html"><i class="fas fa-chevron-right"></i>Graphic Design</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-envelope"></i><a href="mailto:christopher@meridian.mw">christopher@meridian.mw</a></li>
+          <li><i class="fas fa-phone"></i><a href="https://wa.me/265888199235">+265 888 199 235</a></li>
+          <li><i class="fas fa-map-marker-alt"></i>Lilongwe, Malawi</li>
+          <li><i class="fas fa-clock"></i>Mon–Fri 9AM–6PM CAT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; <span id="year"></span> Meridian. All rights reserved.</div>
+      <div>Built with <span class="footer-heart">♥</span> in Malawi</div>
+      <div class="footer-social-row">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Upwork"><i class="fas fa-briefcase"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="main.js"></script>
+</body>
+</html>
